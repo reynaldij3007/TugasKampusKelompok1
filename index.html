@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager CRUD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Task Manager</h1>
+
+        <!-- Form Tambah Task -->
+        <form id="taskForm">
+            <div class="form-group">
+                <label for="taskName">Nama Task:</label>
+                <input type="text" id="taskName" placeholder="Masukkan nama task..." required>
+            </div>
+            <div class="form-group">
+                <label for="taskPriority">Prioritas:</label>
+                <select id="taskPriority">
+                    <option value="rendah">Rendah</option>
+                    <option value="sedang">Sedang</option>
+                    <option value="tinggi">Tinggi</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="taskDeadline">Deadline:</label>
+                <input type="date" id="taskDeadline" required>
+            </div>
+            <button type="submit" id="submitBtn">Tambah Task</button>
+        </form>
+
+        <!-- Statistik -->
+        <div class="stats">
+            <div class="stat-box">
+                <span class="stat-number" id="totalTasks">0</span>
+                <span class="stat-label">Total Task</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number" id="completedTasks">0</span>
+                <span class="stat-label">Selesai</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number" id="pendingTasks">0</span>
+                <span class="stat-label">Pending</span>
+            </div>
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-group">
+            <button class="filter-btn active" data-filter="semua">Semua</button>
+            <button class="filter-btn" data-filter="aktif">Aktif</button>
+            <button class="filter-btn" data-filter="selesai">Selesai</button>
+        </div>
+
+        <!-- Daftar Task -->
+        <div id="taskList" class="task-list">
+            <p class="empty-message">Belum ada task. Tambahkan task baru!</p>
+        </div>
+    </div>
+
+    <!-- Modal Edit -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>Edit Task</h2>
+            <div class="form-group">
+                <label for="editName">Nama Task:</label>
+                <input type="text" id="editName" required>
+            </div>
+            <div class="form-group">
+                <label for="editPriority">Prioritas:</label>
+                <select id="editPriority">
+                    <option value="rendah">Rendah</option>
+                    <option value="sedang">Sedang</option>
+                    <option value="tinggi">Tinggi</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="editDeadline">Deadline:</label>
+                <input type="date" id="editDeadline" required>
+            </div>
+            <button onclick="saveEdit()" class="btn-save">Simpan Perubahan</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
